@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Reforter（リフォーター）- 理学療法士による出張整体。表面ではなく根本から。茨城県結城市・水戸市で施術。">
+    <title>Reforter（リフォーター）| 出張整体 - 茨城県結城市・水戸市</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E8956A;
+            --primary-light: #F5C4A8;
+            --primary-dark: #D47B4E;
+            --accent: #C76B3E;
+            --text-dark: #3D3331;
+            --text-medium: #5A4E4C;
+            --text-light: #8A7E7C;
+            --bg-cream: #FDF9F5;
+            --bg-warm: #FAF3ED;
+            --white: #FFFFFF;
+            --border-light: rgba(216, 139, 95, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', 'Zen Kaku Gothic New', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-cream);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            letter-spacing: 0.1em;
+        }
+
+        .section-title .subtitle {
+            font-size: 0.9rem;
+            color: var(--primary);
+            letter-spacing: 0.15em;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            margin: 25px auto 0;
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(253, 249, 245, 0.95);
+            backdrop-filter: blur(10px);
+            transition: box-shadow 0.3s ease;
+        }
+
+        header.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+
+        .logo span {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            display: block;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-medium);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--bg-cream) 0%, var(--bg-warm) 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(ellipse, rgba(232, 149, 106, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -20%;
+            width: 60%;
+            height: 100%;
+            background: radial-gradient(ellipse, rgba(245, 196, 168, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 0 20px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(232, 149, 106, 0.2);
+            letter-spacing: 0.1em;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .hero h1 .highlight {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero-catchphrase {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: var(--text-medium);
+            margin-bottom: 15px;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+        }
+
+        .hero-catchphrase-sub {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: var(--text-light);
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            color: var(--text-medium);
+            max-width: 500px;
+            margin: 0 auto 40px;
+            line-height: 2;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 35px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            box-shadow: 0 8px 25px rgba(232, 149, 106, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(232, 149, 106, 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--primary-light);
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        @keyframes scroll {
+            0% { opacity: 1; top: 10px; }
+            100% { opacity: 0; top: 30px; }
+        }
+
+        /* Concept Section */
+        .concept {
+            background: var(--white);
+        }
+
+        .concept-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .concept-text h3 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .concept-text h3 .accent {
+            color: var(--primary);
+        }
+
+        .concept-text p {
+            color: var(--text-medium);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .concept-visual {
+            position: relative;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, var(--bg-warm) 0%, var(--white) 100%);
+            padding: 50px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .concept-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+        }
+
+        .concept-card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .concept-card h4 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .concept-card p {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        .concept-points {
+            margin-top: 30px;
+        }
+
+        .concept-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .concept-point-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .concept-point-text h5 {
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .concept-point-text p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Menu Section */
+        .menu {
+            background: var(--bg-warm);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 35px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(232, 149, 106, 0.15);
+        }
+
+        .menu-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .menu-card.featured {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+        }
+
+        .menu-card.featured::before {
+            display: none;
+        }
+
+        .menu-card.featured .menu-price,
+        .menu-card.featured .menu-title,
+        .menu-card.featured .menu-description {
+            color: var(--white);
+        }
+
+        .menu-card.featured .menu-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+        }
+
+        .menu-badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            letter-spacing: 0.05em;
+        }
+
+        .menu-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .menu-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .menu-price span {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .menu-price .original {
+            text-decoration: line-through;
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-right: 10px;
+        }
+
+        .menu-description {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .menu-card.option {
+            background: linear-gradient(135deg, var(--bg-cream) 0%, var(--white) 100%);
+            border: 2px dashed var(--border-light);
+        }
+
+        .ticket-card {
+            background: linear-gradient(135deg, #FFF9E6 0%, var(--white) 100%);
+            border: 2px solid #E8D59A;
+            grid-column: span 2;
+        }
+
+        .ticket-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .ticket-info h4 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .ticket-info p {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        .ticket-benefit {
+            background: var(--primary);
+            color: var(--white);
+            padding: 15px 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .ticket-benefit .save {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .ticket-benefit .bonus {
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+
+        /* Features Section */
+        .features {
+            background: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            background: var(--bg-cream);
+        }
+
+        .feature-card:hover {
+            background: var(--white);
+            box-shadow: 0 15px 40px rgba(232, 149, 106, 0.12);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: var(--white);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+        }
+
+        .feature-card h4 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        /* Area Section */
+        .area {
+            background: linear-gradient(135deg, var(--bg-warm) 0%, var(--bg-cream) 100%);
+        }
+
+        .area-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .area-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+        }
+
+        .area-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(232, 149, 106, 0.15);
+        }
+
+        .area-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .area-card h4 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .area-card .prefecture {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .area-schedule {
+            background: var(--bg-cream);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .area-schedule p {
+            color: var(--text-medium);
+            font-size: 0.95rem;
+        }
+
+        .area-schedule strong {
+            color: var(--primary);
+        }
+
+        /* Message Section */
+        .message {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .message h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .message p {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            line-height: 2;
+        }
+
+        .message .emphasis {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-top: 30px;
+            opacity: 1;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--white);
+            text-align: center;
+        }
+
+        .contact-inner {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-description {
+            color: var(--text-medium);
+            margin-bottom: 40px;
+            font-size: 1rem;
+            line-height: 2;
+        }
+
+        .line-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: #06C755;
+            color: var(--white);
+            padding: 20px 50px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(6, 199, 85, 0.3);
+        }
+
+        .line-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(6, 199, 85, 0.4);
+        }
+
+        .line-btn svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .contact-note {
+            margin-top: 30px;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-links h5 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .footer-links a {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(253, 249, 245, 0.98);
+            z-index: 999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-nav a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .mobile-nav {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+
+            .concept-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .concept-visual {
+                order: -1;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .area-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ticket-card {
+                grid-column: span 1;
+            }
+
+            .ticket-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .message h2 {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+
+            .concept-card {
+                padding: 30px;
+            }
+
+            .area-card {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-inner">
+            <a href="#" class="logo">
+                Reforter
+                <span>リフォーター</span>
+            </a>
+            <nav>
+                <a href="#concept">コンセプト</a>
+                <a href="#menu">施術メニュー</a>
+                <a href="#features">特徴</a>
+                <a href="#area">対応エリア</a>
+                <a href="#contact">お問い合わせ</a>
+            </nav>
+            <div class="mobile-menu-btn" onclick="toggleMobileNav()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <span class="mobile-close" onclick="toggleMobileNav()">&times;</span>
+        <a href="#concept" onclick="toggleMobileNav()">コンセプト</a>
+        <a href="#menu" onclick="toggleMobileNav()">施術メニュー</a>
+        <a href="#features" onclick="toggleMobileNav()">特徴</a>
+        <a href="#area" onclick="toggleMobileNav()">対応エリア</a>
+        <a href="#contact" onclick="toggleMobileNav()">お問い合わせ</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">理学療法士による出張整体</span>
+            <p class="hero-catchphrase">表面ではなく、根本から。</p>
+            <p class="hero-catchphrase-sub">砂の上ではなく、確かな土台から。</p>
+            <h1>あなたの身体に、<span class="highlight">本来の力</span>を</h1>
+            <p class="hero-description">
+                一時的な緩和ではなく、長期的な健康の土台づくり。<br>
+                理学療法士の知識と東洋医学の視点で、<br>
+                あなたの身体が本来持つ力を引き出します。
+            </p>
+            <div class="hero-cta">
+                <a href="#contact" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10h5v-2h-5c-4.34 0-8-3.66-8-8s3.66-8 8-8 8 3.66 8 8v1.43c0 .79-.71 1.57-1.5 1.57s-1.5-.78-1.5-1.57V12c0-2.76-2.24-5-5-5s-5 2.24-5 5 2.24 5 5 5c1.38 0 2.64-.56 3.54-1.47.65.89 1.77 1.47 2.96 1.47 1.97 0 3.5-1.6 3.5-3.57V12c0-5.52-4.48-10-10-10zm0 13c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/>
+                    </svg>
+                    LINEで予約・相談
+                </a>
+                <a href="#menu" class="btn btn-outline">施術メニューを見る</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Concept Section -->
+    <section class="concept section" id="concept">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="subtitle">CONCEPT</span>
+                <h2>コンセプト</h2>
+            </div>
+            <div class="concept-content">
+                <div class="concept-text fade-in-left">
+                    <h3>
+                        「<span class="accent">火事を消す</span>」より<br>
+                        「<span class="accent">安全点検</span>」を大切に
+                    </h3>
+                    <p>
+                        「施術を受けた直後は良かったけど、すぐに戻ってしまった」<br>
+                        そんな経験はありませんか？
+                    </p>
+                    <p>
+                        Reforterでは、表面的な症状ではなく、<br>
+                        見えない症状（無自覚の症状）に重点を置きます。
+                    </p>
+                    <p>
+                        身体の内側の感覚を取り戻し、<br>
+                        自律神経のバランスを整えることで、<br>
+                        あなたの身体が本来持つ力を引き出します。
+                    </p>
+                    <div class="concept-points">
+                        <div class="concept-point">
+                            <div class="concept-point-icon">西</div>
+                            <div class="concept-point-text">
+                                <h5>西洋医学の知識</h5>
+                                <p>理学療法士としての専門知識</p>
+                            </div>
+                        </div>
+                        <div class="concept-point">
+                            <div class="concept-point-icon">東</div>
+                            <div class="concept-point-text">
+                                <h5>東洋医学の視点</h5>
+                                <p>陰陽五行論・気の流れの調整</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="concept-visual fade-in-right">
+                    <div class="concept-card">
+                        <div class="concept-card-icon">🌿</div>
+                        <h4>やさしいアプローチ</h4>
+                        <p>
+                            強めの施術ではなく、優しくゆっくりと身体本来の働きを活性化。<br><br>
+                            「力を抜く」のではなく<br>
+                            「力を入れる必要がなくなる状態」をつくります。<br><br>
+                            赤ちゃんから高齢者まで、<br>
+                            どなたでも安心して受けていただけます。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu section" id="menu">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="subtitle">MENU & PRICE</span>
+                <h2>施術メニュー・料金</h2>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-card fade-in">
+                    <span class="menu-badge">基本メニュー</span>
+                    <h4 class="menu-title">徒手整体</h4>
+                    <p class="menu-price">¥8,000<span>/回</span></p>
+                    <p class="menu-description">
+                        凝り固まった筋肉をほぐし、体の歪みを優しく調整。身体本来のバランスを取り戻します。
+                    </p>
+                </div>
+                <div class="menu-card fade-in">
+                    <span class="menu-badge">基本メニュー</span>
+                    <h4 class="menu-title">刮痧（かっさ）</h4>
+                    <p class="menu-price">¥8,000<span>/回</span></p>
+                    <p class="menu-description">
+                        背中を中心に施術し、血行促進、老廃物の排出をサポート。東洋医学の伝統的な療法です。
+                    </p>
+                </div>
+                <div class="menu-card featured fade-in">
+                    <span class="menu-badge">おすすめセット</span>
+                    <h4 class="menu-title">整体×刮痧セット</h4>
+                    <p class="menu-price">
+                        <span class="original">¥16,000</span>¥15,000
+                    </p>
+                    <p class="menu-description">
+                        両方を組み合わせた総合的なケア。1,000円お得な人気のセットメニューです。
+                    </p>
+                </div>
+                <div class="menu-card option fade-in">
+                    <span class="menu-badge">オプション</span>
+                    <h4 class="menu-title">経絡ドライヘッドスパ</h4>
+                    <p class="menu-price">¥2,000<span>/約10分</span></p>
+                    <p class="menu-description">
+                        頭の経絡に沿って流すヘッドスパ。施術と合わせてリラックス効果を高めます。
+                    </p>
+                </div>
+                <div class="menu-card ticket-card fade-in">
+                    <div class="ticket-content">
+                        <div class="ticket-info">
+                            <h4>🎫 お得な回数券</h4>
+                            <p>
+                                3枚セット <strong>¥7,000/枚</strong>（通常¥8,000）<br>
+                                継続的なケアをお考えの方におすすめです。
+                            </p>
+                        </div>
+                        <div class="ticket-benefit">
+                            <p class="save">計3,000円OFF</p>
+                            <p class="bonus">＋ 経絡ドライヘッドスパ1回無料<br>（¥2,000相当）</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features section" id="features">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="subtitle">FEATURES</span>
+                <h2>Reforterの特徴</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🎯</div>
+                    <h4>根本原因へのアプローチ</h4>
+                    <p>
+                        表面的な症状ではなく、見えない症状に重点を置いた予防的ケア。長期的な健康の土台を築きます。
+                    </p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🤝</div>
+                    <h4>東洋医学×西洋医学</h4>
+                    <p>
+                        理学療法士の西洋医学知識と、陰陽五行論に基づく東洋医学の視点を融合した施術。
+                    </p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🕊️</div>
+                    <h4>やさしい施術</h4>
+                    <p>
+                        赤ちゃんから高齢者まで安心。身体本来の働きを活性化する優しいアプローチです。
+                    </p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📅</div>
+                    <h4>週1通院は不要</h4>
+                    <p>
+                        月に1回程度のケアで持続的な改善を。毎週通う必要はありません。
+                    </p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🏠</div>
+                    <h4>セルフケア指導</h4>
+                    <p>
+                        施術後、自宅でできるセルフケア方法をレクチャー。日常生活での健康維持をサポート。
+                    </p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">💬</div>
+                    <h4>LINEでのサポート</h4>
+                    <p>
+                        ご質問やお悩みはいつでもLINEで相談可能。施術後のフォローも安心です。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Area Section -->
+    <section class="area section" id="area">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="subtitle">SERVICE AREA</span>
+                <h2>対応エリア</h2>
+            </div>
+            <div class="area-grid">
+                <div class="area-card fade-in-left">
+                    <div class="area-icon">📍</div>
+                    <h4>結城市</h4>
+                    <p class="prefecture">茨城県</p>
+                    <div class="area-schedule">
+                        <p><strong>月2回</strong>（土日）に施術</p>
+                    </div>
+                </div>
+                <div class="area-card fade-in-right">
+                    <div class="area-icon">📍</div>
+                    <h4>水戸市</h4>
+                    <p class="prefecture">茨城県</p>
+                    <div class="area-schedule">
+                        <p><strong>月1回</strong>施術</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Message Section -->
+    <section class="message section">
+        <div class="container fade-in">
+            <h2>
+                長い間不調だった場合、<br>
+                良くなるのにも少し時間を要します。<br>
+                でも、<span style="border-bottom: 2px solid rgba(255,255,255,0.5);">体は必ず応えてくれます。</span>
+            </h2>
+            <p>
+                内受容感覚の回復（身体の内側の感覚を取り戻す）。<br>
+                自律神経の調整（交感神経と副交感神経のバランス）。<br>
+                一時的な緩和ではなく、あなたの身体が本来持つ力を引き出すお手伝いをします。
+            </p>
+            <p class="emphasis">
+                あなたの身体に、本来の力を。
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="subtitle">CONTACT</span>
+                <h2>お問い合わせ・ご予約</h2>
+            </div>
+            <div class="contact-inner fade-in">
+                <p class="contact-description">
+                    ご予約・ご質問・ご相談は<br>
+                    LINE公式アカウントからお気軽にどうぞ。<br>
+                    施術に関するご質問やお悩みも、いつでもご相談いただけます。
+                </p>
+                <a href="#" class="line-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+                    </svg>
+                    LINEで予約・相談する
+                </a>
+                <p class="contact-note">
+                    ※ 24時間受付中。返信は営業時間内に順次対応いたします。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        Reforter
+                        <span>リフォーター</span>
+                    </a>
+                    <p>
+                        理学療法士による出張整体<br>
+                        茨城県結城市・水戸市
+                    </p>
+                </div>
+                <div class="footer-links">
+                    <h5>メニュー</h5>
+                    <a href="#concept">コンセプト</a>
+                    <a href="#menu">施術メニュー</a>
+                    <a href="#features">特徴</a>
+                    <a href="#area">対応エリア</a>
+                    <a href="#contact">お問い合わせ</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Reforter. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        function toggleMobileNav() {
+            const mobileNav = document.getElementById('mobileNav');
+            mobileNav.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+        }
+
+        // Header Scroll Effect
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Staggered animation for grid items
+        document.querySelectorAll('.menu-grid .fade-in, .features-grid .fade-in').forEach((el, index) => {
+            el.style.transitionDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
